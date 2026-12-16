@@ -23,7 +23,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "clean": "rm -rf dist",
-    "test": "npm run build && node --test test/",
+    "test": "npm run build && node --test test/*.test.js",
     "prepare": "npm run build"
   },
   "keywords": [
