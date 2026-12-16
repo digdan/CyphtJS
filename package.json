@@ -1,20 +1,54 @@
 {
   "name": "cyphtjs",
-  "version": "1.0.0",
-  "description": "A cryptographic messaging library that uses no core/native libs",
-  "main": "build/index.js",
-  "scripts": {
-    "build": "rollup -c",
-    "test": "npm run build; node test.js"
+  "version": "2.0.0",
+  "description": "Portable hybrid public-key encryption and signing (X25519 + ChaCha20-Poly1305 + Ed25519) in pure JavaScript for Node, browsers and React Native",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
   },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist",
+    "test": "npm run build && node --test test/",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "crypto",
+    "encryption",
+    "x25519",
+    "ed25519",
+    "chacha20-poly1305",
+    "ecies",
+    "react-native",
+    "browser"
+  ],
   "author": "Danjelo Morgaux",
   "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/digdan/CyphtJS.git"
+  },
   "dependencies": {
-    "base-x": "^3.0.7",
-    "big-integer": "^1.6.44",
-    "buffer": "^5.4.2"
+    "@noble/ciphers": "^2.5.0",
+    "@noble/curves": "^2.5.0",
+    "@noble/hashes": "^2.5.0"
   },
   "devDependencies": {
-    "rollup": "^1.21.0"
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
   }
 }
